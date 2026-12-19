@@ -24,7 +24,7 @@ describe('CopyableCodeBlock', () => {
     vi.useFakeTimers();
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
-    render(<CopyableCodeBlock code="line1\nline2" maxLines={1} />);
+    render(<CopyableCodeBlock code={'line1\nline2'} maxLines={1} />);
 
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
